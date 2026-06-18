@@ -1,0 +1,130 @@
+/* Glassmorphism panel configurations & layout overlays */
+.glass-panel {
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Custom Scrollbar configurations */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(51, 65, 85, 0.8);
+    border-radius: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.6);
+}
+
+/* Table Input Styling overrides */
+.matrix-input {
+    width: 45px;
+    background: rgba(2, 6, 23, 0.7);
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    border-radius: 6px;
+    padding: 4px 6px;
+    text-align: center;
+    color: #f1f5f9;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.matrix-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.05);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Custom visual class states for algorithm cycles */
+.cell-computed-pulse {
+    background-color: rgba(99, 102, 241, 0.15) !important;
+    border-color: rgba(99, 102, 241, 0.6) !important;
+    color: #e0e7ff !important;
+}
+
+.cell-evaluating {
+    background-color: rgba(234, 179, 8, 0.1) !important;
+    border-color: rgba(234, 179, 8, 0.5) !important;
+}
+
+/* Interactive Process State Cards */
+.process-card {
+    transition: transform 0.5s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.process-card.active-checking {
+    border-color: #eab308 !important;
+    box-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
+    background: rgba(234, 179, 8, 0.05) !important;
+}
+
+.process-card.state-safe {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+    background: rgba(16, 185, 129, 0.05) !important;
+}
+
+/* Token pool layout elements */
+.resource-token {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2), inset 0 -2px 3px rgba(0,0,0,0.3);
+}
+
+/* Unsafe Global System Panic Modifiers */
+body.system-panic {
+    background-color: #0c0204 !important;
+}
+body.system-panic .glass-panel {
+    border-color: rgba(244, 63, 94, 0.2) !important;
+    background: rgba(28, 9, 12, 0.4) !important;
+}
+/* Enhanced Formula & Matrix Fonts */
+#formula-box {
+    font-size: 14px !important;
+    font-weight: 600;
+}
+
+.matrix-input {
+    font-size: 15px !important;
+    font-weight: 700;
+    padding: 6px 8px;
+}
+
+#need- {
+    font-size: 15px !important;
+    font-weight: 800;
+}
+
+/* Inspection Queue Pointer */
+.queue-pointer {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    color: #eab308;
+    animation: pointerBounce 1.2s infinite alternate;
+    text-shadow: 0 0 8px #eab308;
+}
+
+@keyframes pointerBounce {
+    from { transform: translateX(-50%) translateY(-4px); }
+    to   { transform: translateX(-50%) translateY(4px); }
+}

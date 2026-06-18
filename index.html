@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banker's Algorithm Visualizer & Engine</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white pb-12 transition-colors duration-500" id="body-wrapper">
+    
+    <header class="border-b border-slate-800/60 bg-slate-900/40 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="p-2.5 bg-indigo-600/20 text-indigo-400 rounded-xl border border-indigo-500/30 shadow-inner">
+                <i class="fa-solid fa-shield-halved text-2xl animate-pulse"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-400 bg-clip-text text-transparent">Banker's Algorithm Visualizer</h1>
+                <p class="text-xs text-slate-400 font-medium">Operating Systems Deadlock Avoidance Engine</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-2 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800/80 shadow-2xl">
+            <button id="btn-play" class="control-btn bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs px-4 py-2 rounded-lg flex items-center gap-2 transition-all cursor-pointer shadow-md shadow-indigo-600/20" title="Auto run execution steps">
+                <i class="fa-solid fa-play"></i> <span>Play</span>
+            </button>
+            <button id="btn-pause" class="control-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs px-4 py-2 rounded-lg flex items-center gap-2 transition-all cursor-pointer opacity-50" disabled title="Pause automatic simulation">
+                <i class="fa-solid fa-pause"></i> <span>Pause</span>
+            </button>
+            <button id="btn-next" class="control-btn bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 border border-emerald-500/30 font-semibold text-xs px-4 py-2 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Step forward manually">
+                <span>Next Step</span> <i class="fa-solid fa-forward-step"></i>
+            </button>
+            <div class="h-6 w-[1px] bg-slate-800 mx-1"></div>
+            <button id="btn-reset" class="control-btn bg-rose-900/20 text-rose-400 hover:bg-rose-900/40 border border-rose-500/20 font-semibold text-xs px-3 py-2 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer" title="Reset all states">
+                <i class="fa-solid fa-rotate-right"></i> <span>Reset</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-[1700px] mx-auto p-4 lg:p-6 grid grid-cols-1 xl:grid-cols-4 gap-6">
+        
+        <div class="xl:col-span-1 flex flex-col gap-6">
+            <section class="glass-panel p-5 rounded-2xl border border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-xl">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-indigo-400"></i> Dimensions Setup
+                </h2>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5 font-medium">Processes count</label>
+                        <select id="input-processes" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-sm font-semibold text-slate-200 outline-none focus:border-indigo-500 transition-colors">
+                            <option value="3">3 Processes</option>
+                            <option value="4">4 Processes</option>
+                            <option value="5" selected>5 Processes</option>
+                            <option value="6">6 Processes</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5 font-medium">Resource Types</label>
+                        <select id="input-resources" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-sm font-semibold text-slate-200 outline-none focus:border-indigo-500 transition-colors">
+                            <option value="2">2 (A, B)</option>
+                            <option value="3" selected>3 (A, B, C)</option>
+                            <option value="4">4 (A, B, C, D)</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="btn-generate" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/50 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Dynamic Mock Data
+                </button>
+            </section>
+
+            <section class="glass-panel p-5 rounded-2xl border border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-xl flex-1 flex flex-col justify-between gap-4">
+                <div>
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-cubes text-emerald-400"></i> System Resources Pools
+                    </h2>
+                    
+                    <div class="mb-5 bg-slate-950/60 p-3.5 rounded-xl border border-slate-900/80">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-semibold text-indigo-400">Initial Available Vector</span>
+                            <span class="text-[10px] text-slate-500 uppercase font-mono">[Vector V]</span>
+                        </div>
+                        <div id="available-inputs-container" class="flex gap-2.5">
+                            </div>
+                    </div>
+
+                    <div class="bg-slate-900/80 border border-indigo-500/20 rounded-xl p-4 shadow-inner relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-1 px-2 text-[9px] font-mono tracking-widest bg-indigo-500/10 text-indigo-400 border-l border-b border-indigo-500/10 rounded-bl-lg">LIVE METRIC</div>
+    
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-microchip text-indigo-400 text-xs"></i> Active Work Vector (Work)
+                        </div>
+    
+                        <div id="work-vector-display" class="flex items-center gap-3 py-1 font-mono text-xl font-black text-white">
+                            </div>
+    
+                        <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                            Formula: <span class="font-mono text-indigo-400 font-bold bg-slate-950/60 px-1.5 py-0.5 rounded border border-slate-800">Work = Work + Allocation</span>
+                        </p>
+                        </div>
+                </div>
+
+                <div class="border-t border-slate-800/80 pt-4">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center justify-between">
+                        <span>Resource Tokens Pool</span>
+                        <span class="text-[10px] lowercase text-slate-500 font-normal">Visual representation</span>
+                    </div>
+                    <div id="token-pool" class="min-h-[100px] max-h-[140px] overflow-y-auto bg-slate-950/80 border border-slate-900 rounded-xl p-3 flex flex-wrap gap-2 items-center justify-center content-center transition-all">
+                        </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="xl:col-span-2 flex flex-col gap-6">
+            <section class="glass-panel p-5 rounded-2xl border border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-xl flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4 border-b border-slate-800/60 pb-3">
+                        <div>
+                            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-table-cells text-indigo-400"></i> Allocation, Max, &amp; Need Matrices
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-0.5">Editable real-time cells. Matrix formulas dynamically evaluate.</p>
+                        </div>
+                        <div id="formula-box" class="hidden sm:flex items-center gap-2 bg-indigo-950/40 border border-indigo-500/20 text-indigo-300 font-mono text-sm px-4 py-2 rounded-xl shadow-sm">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span id="formula-text">Need[i][j] = Max[i][j] - Allocation[i][j]</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto w-full custom-scrollbar">
+                        <table class="w-full text-left border-collapse min-w-[550px]">
+                            <thead>
+                                <tr class="text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800/60 font-semibold">
+                                    <th class="py-2.5 px-3">Process ID</th>
+                                    <th class="py-2.5 px-3 bg-slate-900/30">Allocation Matrix</th>
+                                    <th class="py-2.5 px-3 bg-slate-900/60">Max Demand Matrix</th>
+                                    <th class="py-2.5 px-3 bg-indigo-950/20 text-indigo-300">Computed Need Matrix</th>
+                                </tr>
+                            </thead>
+                            <tbody id="matrix-tbody" class="divide-y divide-slate-900 font-mono text-sm">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-slate-800/80">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-network-wired text-indigo-400"></i> Active Process Inspection Queue
+                    </h3>
+                    <div id="process-queue-cards" class="flex flex-wrap gap-3 p-1 min-h-[70px] items-center">
+                        </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="xl:col-span-1 flex flex-col gap-6">
+            <section id="safety-status-box" class="p-4 rounded-xl border border-emerald-500/20 bg-emerald-950/10 text-emerald-400 flex items-center gap-3 transition-all duration-300 shadow-lg">
+                <div id="safety-status-icon" class="text-xl shrink-0 h-10 w-10 flex items-center justify-center bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-emerald-400">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <h3 id="safety-status-title" class="text-xs font-bold uppercase tracking-wide">System Status: Neutral/Ready</h3>
+                    <p id="safety-status-desc" class="text-xs text-slate-400 mt-0.5 leading-tight">Initialize values or click play to compute matrix sequences.</p>
+                </div>
+            </section>
+
+            <section class="glass-panel p-5 rounded-2xl border border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-xl flex-1 flex flex-col">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-amber-400"></i> Explanation Engine
+                </h2>
+                <div id="explanation-card" class="flex-1 bg-slate-950/80 border border-slate-900 p-4 rounded-xl flex flex-col justify-center items-center text-center text-xs text-slate-400 min-h-[140px] transition-all">
+                    <div class="text-slate-600 mb-2"><i class="fa-solid fa-brain text-3xl"></i></div>
+                    <p class="italic">The reasoning analysis engine will parse structural requirements step-by-step as execution starts.</p>
+                </div>
+            </section>
+
+            <section class="glass-panel p-5 rounded-2xl border border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-xl">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-timeline text-indigo-400"></i> Safe Sequence Timeline
+                </h2>
+                <div id="timeline-container" class="bg-slate-950/80 border border-slate-900 p-3.5 rounded-xl min-h-[64px] flex items-center gap-2 overflow-x-auto font-mono text-sm text-slate-500">
+                    <div class="text-xs italic text-slate-600 px-2 select-none">Timeline Empty</div>
+                </div>
+            </section>
+
+            <section class="glass-panel p-4 rounded-2xl border border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-xl flex flex-col h-[230px]">
+                <div class="flex justify-between items-center mb-2 shrink-0">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid fa-terminal text-indigo-400"></i> Live Engine Terminal Logs
+                    </h2>
+                    <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                </div>
+                <div id="terminal-console" class="flex-1 bg-black/80 border border-slate-900 rounded-xl p-3 font-mono text-[11px] leading-relaxed text-indigo-300 overflow-y-auto space-y-1.5 scroll-smooth custom-scrollbar shadow-inner">
+                    </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
